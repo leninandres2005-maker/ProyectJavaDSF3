@@ -1,0 +1,10 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "C:\\Users\\landres\\Downloads\\mysql-connector-j-9.6.0\\mysql-connector-j-9.6.0\\mysql-connector-j-9.6.0.jar",
+        "C:\\Users\\landres\\Downloads\\RSScaleLabel.jar",
+        "C:\\Users\\landres\\Downloads\\postgresql-42.7.10.jar",
+        "C:\\Users\\landres\\Downloads\\netbeans-29-bin\\netbeans\\ide\\modules\\ext\\postgresql-42.5.4.jar",
+        "C:\\Users\\landres\\Downloads\\netbeans-29-bin\\netbeans\\java\\modules\\ext\\AbsoluteLayout.jar"
+    ]
+}
