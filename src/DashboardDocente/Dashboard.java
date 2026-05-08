@@ -71,6 +71,7 @@ public class Dashboard extends javax.swing.JFrame {
         myperfil = new javax.swing.JButton();
         BClases1 = new javax.swing.JButton();
         IMGDASH = new javax.swing.JLabel();
+        mensaje = new javax.swing.JButton();
         Content = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -141,6 +142,16 @@ public class Dashboard extends javax.swing.JFrame {
 
         IMGDASH.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/BannerTec.png"))); // NOI18N
 
+        mensaje.setBackground(new java.awt.Color(102, 153, 255));
+        mensaje.setFont(new java.awt.Font("Segoe UI Black", 3, 24)); // NOI18N
+        mensaje.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/Clase.png"))); // NOI18N
+        mensaje.setText("Mensajes");
+        mensaje.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.white, java.awt.Color.white, null, null));
+        mensaje.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        mensaje.setIconTextGap(55);
+        mensaje.setInheritsPopupMenu(true);
+        mensaje.addActionListener(this::mensajeActionPerformed);
+
         javax.swing.GroupLayout MENULayout = new javax.swing.GroupLayout(MENU);
         MENU.setLayout(MENULayout);
         MENULayout.setHorizontalGroup(
@@ -152,7 +163,8 @@ public class Dashboard extends javax.swing.JFrame {
                     .addComponent(BEstudiantes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(Cerrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(myperfil, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(BClases1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(BClases1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(mensaje, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(MENULayout.createSequentialGroup()
                 .addContainerGap()
@@ -166,7 +178,9 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(IMGDASH, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(myperfil)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mensaje)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(BClases1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(BMateria)
@@ -189,7 +203,7 @@ public class Dashboard extends javax.swing.JFrame {
         );
         ContentLayout.setVerticalGroup(
             ContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 635, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout BGLayout = new javax.swing.GroupLayout(BG);
@@ -203,8 +217,8 @@ public class Dashboard extends javax.swing.JFrame {
         );
         BGLayout.setVerticalGroup(
             BGLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Content, javax.swing.GroupLayout.DEFAULT_SIZE, 635, Short.MAX_VALUE)
-            .addComponent(MENU, javax.swing.GroupLayout.DEFAULT_SIZE, 635, Short.MAX_VALUE)
+            .addComponent(Content, javax.swing.GroupLayout.DEFAULT_SIZE, 650, Short.MAX_VALUE)
+            .addComponent(MENU, javax.swing.GroupLayout.DEFAULT_SIZE, 650, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -269,6 +283,10 @@ public class Dashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_myperfilActionPerformed
 
+    private void mensajeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mensajeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mensajeActionPerformed
+
     //panel de mostrar contenido
     private void ViewPanel (JPanel p){
         p.setMinimumSize(new Dimension(0, 0));
@@ -315,6 +333,7 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JPanel Content;
     private javax.swing.JLabel IMGDASH;
     private javax.swing.JPanel MENU;
+    private javax.swing.JButton mensaje;
     private javax.swing.JButton myperfil;
     // End of variables declaration//GEN-END:variables
 }

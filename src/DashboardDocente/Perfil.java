@@ -4,19 +4,31 @@
  */
 package DashboardDocente;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics2D;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.BorderFactory;
 import javax.swing.border.LineBorder;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.imageio.ImageIO;
@@ -33,6 +45,15 @@ public class Perfil extends javax.swing.JPanel {
     private String usernameActual;
     private String rolActual;
     private byte[] fotoActual;
+    private final JTextField txtUsuario = new JTextField();
+    private final JTextField txtEstado = new JTextField();
+    private final JTextField txtDni = new JTextField();
+    private final JTextField txtDireccion = new JTextField();
+    private final JTextField txtEdad = new JTextField();
+    private final JTextField txtFechaNacimiento = new JTextField();
+    private final JTextField txtCiudad = new JTextField();
+    private final JTextField txtPais = new JTextField();
+    private final JTextField txtTelefono = new JTextField();
 
     /**
      * Creates new form PanelMate
@@ -50,18 +71,98 @@ public class Perfil extends javax.swing.JPanel {
     }
 
     private void configurarVista() {
+        BG.removeAll();
+        BG.setLayout(new BorderLayout(12, 12));
+        BG.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
+
+        text.setPreferredSize(new Dimension(0, 60));
+        BG.add(text, BorderLayout.NORTH);
+
         FotoPerfil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         FotoPerfil.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
         FotoPerfil.setBorder(new LineBorder(new Color(102, 153, 255), 2, true));
+        FotoPerfil.setPreferredSize(new Dimension(280, 220));
         jTextField5.setEditable(false);
+        txtUsuario.setEditable(false);
+        txtEstado.setEditable(false);
         Actualizar.addActionListener(this::ActualizarActionPerformed);
+
+        JPanel fotoPanel = new JPanel(new BorderLayout(0, 10));
+        fotoPanel.setBackground(BG.getBackground());
+        fotoPanel.setPreferredSize(new Dimension(330, 280));
+        fotoPanel.add(FotoPerfil, BorderLayout.CENTER);
+        fotoPanel.add(SubirFoto, BorderLayout.SOUTH);
+
+        JPanel formulario = new JPanel(new GridBagLayout());
+        formulario.setBackground(BG.getBackground());
+        int fila = 0;
+        agregarCampo(formulario, fila++, "Usuario:", txtUsuario, false);
+        agregarCampo(formulario, fila++, "Correo:", jTextField1, true);
+        agregarCampo(formulario, fila++, "Nombre:", jTextField2, true);
+        agregarCampo(formulario, fila++, "Apellidos:", jTextField3, true);
+        agregarCampo(formulario, fila++, "Titulo:", jTextField4, true);
+        agregarCampo(formulario, fila++, "DNI:", txtDni, true);
+        agregarCampo(formulario, fila++, "Direccion:", txtDireccion, true);
+        agregarCampo(formulario, fila++, "Edad:", txtEdad, true);
+        agregarCampo(formulario, fila++, "Fecha nacimiento:", txtFechaNacimiento, true);
+        agregarCampo(formulario, fila++, "Ciudad:", txtCiudad, true);
+        agregarCampo(formulario, fila++, "Pais:", txtPais, true);
+        agregarCampo(formulario, fila++, "Telefono:", txtTelefono, true);
+        agregarCampo(formulario, fila++, "Rol:", jTextField5, false);
+        agregarCampo(formulario, fila, "Activo:", txtEstado, false);
+
+        JPanel cuerpo = new JPanel(new BorderLayout(28, 8));
+        cuerpo.setBackground(BG.getBackground());
+        cuerpo.add(fotoPanel, BorderLayout.WEST);
+        cuerpo.add(formulario, BorderLayout.CENTER);
+
+        JScrollPane scroll = new JScrollPane(cuerpo);
+        scroll.setBorder(null);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
+        BG.add(scroll, BorderLayout.CENTER);
+
+        JPanel acciones = new JPanel(new BorderLayout(0, 10));
+        acciones.setBackground(BG.getBackground());
+        acciones.add(text6, BorderLayout.NORTH);
+        Actualizar.setPreferredSize(new Dimension(0, 48));
+        acciones.add(Actualizar, BorderLayout.SOUTH);
+        BG.add(acciones, BorderLayout.SOUTH);
+
+        BG.revalidate();
+        BG.repaint();
+    }
+
+    private void agregarCampo(JPanel panel, int fila, String etiqueta, JTextField campo, boolean editable) {
+        JLabel label = new JLabel(etiqueta);
+        label.setFont(new java.awt.Font("Segoe UI", 1, 18));
+        campo.setEditable(editable);
+        campo.setPreferredSize(new Dimension(420, 28));
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.gridy = fila;
+        gbc.insets = new Insets(5, 0, 5, 14);
+        gbc.anchor = GridBagConstraints.WEST;
+        panel.add(label, gbc);
+
+        gbc = new GridBagConstraints();
+        gbc.gridx = 1;
+        gbc.gridy = fila;
+        gbc.insets = new Insets(5, 0, 5, 0);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1;
+        panel.add(campo, gbc);
     }
 
     private void cargarPerfil() {
         PerfilUsuario perfil = perfilDAO.cargarPerfil(usernameActual, rolActual);
         if (perfil == null) {
+            txtUsuario.setText(usernameActual);
             jTextField1.setText(usernameActual);
             jTextField5.setText(rolActual);
+            txtEstado.setText("");
+            limpiarCamposAdministrados();
             mostrarFoto(null);
             text6.setText("No se encontró información del perfil.");
             return;
@@ -69,13 +170,32 @@ public class Perfil extends javax.swing.JPanel {
         usernameActual = perfil.getUsername();
         rolActual = perfil.getRol();
         fotoActual = perfil.getFoto();
+        txtUsuario.setText(usernameActual);
         jTextField1.setText(valor(perfil.getCorreo(), usernameActual));
         jTextField2.setText(valor(perfil.getNombre(), ""));
         jTextField3.setText(valor(perfil.getApellidos(), ""));
         jTextField4.setText(valor(perfil.getTitulo(), rolActual));
+        txtDni.setText(valor(perfil.getDni(), ""));
+        txtDireccion.setText(valor(perfil.getDireccion(), ""));
+        txtEdad.setText(valor(perfil.getEdad(), ""));
+        txtFechaNacimiento.setText(valor(perfil.getFechaNacimiento(), ""));
+        txtCiudad.setText(valor(perfil.getCiudad(), ""));
+        txtPais.setText(valor(perfil.getPais(), ""));
+        txtTelefono.setText(valor(perfil.getTelefono(), ""));
         jTextField5.setText(rolActual);
+        txtEstado.setText(valor(perfil.getActivo(), ""));
         text6.setText("Perfil vinculado al ID " + perfil.getIdPerfil() + " de " + rolActual.toLowerCase() + ".");
         mostrarFoto(fotoActual);
+    }
+
+    private void limpiarCamposAdministrados() {
+        txtDni.setText("");
+        txtDireccion.setText("");
+        txtEdad.setText("");
+        txtFechaNacimiento.setText("");
+        txtCiudad.setText("");
+        txtPais.setText("");
+        txtTelefono.setText("");
     }
 
     private String valor(String texto, String porDefecto) {
@@ -102,6 +222,13 @@ public class Perfil extends javax.swing.JPanel {
         String nombre = jTextField2.getText().trim();
         String apellidos = jTextField3.getText().trim();
         String titulo = jTextField4.getText().trim();
+        String dni = txtDni.getText().trim();
+        String direccion = txtDireccion.getText().trim();
+        String edad = txtEdad.getText().trim();
+        String fechaNacimiento = txtFechaNacimiento.getText().trim();
+        String ciudad = txtCiudad.getText().trim();
+        String pais = txtPais.getText().trim();
+        String telefono = txtTelefono.getText().trim();
 
         if (correo.isEmpty() || nombre.isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -115,8 +242,19 @@ public class Perfil extends javax.swing.JPanel {
             return;
         }
 
+        if (!edad.isEmpty() && !edad.matches("\\d+")) {
+            JOptionPane.showMessageDialog(this, "Edad debe ser un numero entero.");
+            return;
+        }
+
+        if (!fechaNacimiento.isEmpty() && !fechaValida(fechaNacimiento)) {
+            JOptionPane.showMessageDialog(this, "Fecha nacimiento debe tener formato yyyy-MM-dd.");
+            return;
+        }
+
         boolean actualizado = perfilDAO.actualizarPerfil(
-                usernameActual, rolActual, nombre, apellidos, correo, titulo, fotoActual);
+                usernameActual, rolActual, nombre, apellidos, correo, titulo,
+                dni, direccion, edad, fechaNacimiento, ciudad, pais, telefono, fotoActual);
         if (!actualizado) {
             String detalle = perfilDAO.getUltimoError();
             JOptionPane.showMessageDialog(this,
@@ -128,6 +266,15 @@ public class Perfil extends javax.swing.JPanel {
 
         JOptionPane.showMessageDialog(this, "Perfil actualizado correctamente.");
         cargarPerfil();
+    }
+
+    private boolean fechaValida(String fecha) {
+        try {
+            LocalDate.parse(fecha.length() >= 10 ? fecha.substring(0, 10) : fecha);
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
     }
 
     /**
